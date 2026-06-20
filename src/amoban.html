@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+:root {
+    --bg-l-color: #F2F2F2;
+    --metadata-bg-l-color: #FFFFFF;
+    --bg-d-color: #1E1E1E;
+    --metadata-bg-d-color: #2A2A2A;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Saira-Light', sans-serif;
+    background-color: var(--bg-l-color);
+}
+.main {
+    display: flex;
+    width: 100%;
+
+}
+.img {
+    width: 60%;
+    max-width: 1200px;
+    height: auto;
+    border: 1.5px solid rgba(0, 0, 0, 0.85);
+    box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.3);
+    margin-right: 70px;
+    align-self: flex-start;
+}
+.metadata {
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(7px);
+    background-color: var(--metadata-bg-l-color);
+    line-height:40px;
+    padding: 20px 25px;
+    margin-top: 10px;
+}
+
+@media (max-width: 1000px) {
+    .main {
+        flex-direction: column;
+    }
+    .img {
+        position: relative;
+        width: 90%;
+        margin: 10px 5%;
+    }
+    .metadata {
+        margin: 0px 3%;
+        max-width: none;
+    }
+}
+@media (min-width: 1001px) {
+    .metadata {
+        width: 400px;
+        margin: 10px 10px 0 calc((100% - 410px));
+        padding: 15px 20px;
+    }
+    .img {
+        position: fixed;
+        width: calc((100% - 410px)*0.9);
+        margin: auto calc((100% - 410px) * 0.05 + 410px) auto calc((100% - 410px) * 0.05);
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .main {
+        justify-content: center;
+    }
+}
+@media (prefers-color-scheme: light) {
+    body{
+        background-color: var(--bg-l-color);
+        color:#000000
+    }
+    .metadata {
+        background-color: var(--metadata-bg-l-color)
+    }
+}
+@media (prefers-color-scheme: dark) or (prefers-color-scheme: no-preference) {
+    body{
+        background-color: var(--bg-d-color);
+        color: #ffffff;
+    }
+    .metadata {
+        background-color: var(--metadata-bg-d-color)
+    }
+}
+</style>
+</head>
+<body>
+    <div class="main">
+        <img src="{{image}}" class="img">
+        <div class="metadata">
+            <h2>{{Metadata_lang}}</h2>
+            <ul>
+                {{metadata}}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

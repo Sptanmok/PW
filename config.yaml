@@ -1,0 +1,36 @@
+# 填写webp或者avif
+ConvertFormat: avif
+#仅支持中文和英文，填写zh-CN或en-US
+language: zh-CN
+# 下面是需要提取的exif信息，可添加或删除需要显示的条目，列表信息顺序即为在网页中显示的顺序
+# 注意隐私问题，GPSLatitude和GPSLongitude会暴露拍摄地点，如需完全隐藏某条exif信息，在下面删除条码的同时，请确保其他人无法查看src/pictures文件夹中的文件
+metadata:
+  - Model
+  - Make
+  - ModifyDate
+  - ISO
+  - FocalLength
+  - ExposureTime
+  - DateTimeOriginal
+  - FNumber
+  - GPSLatitude
+  - GPSLongitude
+  - ExposureProgram
+  - ExifVersion
+  - CreateDate
+  - ShutterSpeedValue
+  - ApertureValue
+  - ExposureCompensation
+  - MaxApertureValue
+  - MeteringMode
+  - LightSource
+  - Flash
+  - ColorSpace
+  - FlashpixVersion
+  - SensingMethod
+  - FileSource
+  - ExposureMode
+  - WhiteBalance
+  - FocalLengthIn35mmFormat
+  - Contrast
+  - Sharpness
