@@ -91,12 +91,19 @@ body {
         background-color: var(--metadata-bg-d-color)
     }
 }
+.note{
+    text-align: right;
+    font-size: 15px;
+}
 </style>
 </head>
 <body>
     <div class="main">
         <img src="{{image}}" class="img">
         <div class="metadata">
+            <h1 style="display: none;">{{title}}</h1>
+            <p style="display: none" class="note">{{note}}</p>
+            <p style="display: none">{{md}}</p>
             <h2>{{Metadata_lang}}</h2>
             <ul>
                 {{metadata}}
