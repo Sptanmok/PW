@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>影像画廊 — 精选摄影作品</title>
+    <title>{{title}}</title>
     <style>
         :root {
             --bg: #f6f4f1;
@@ -464,6 +464,23 @@
             text-align: right;
             font-size: 15px;
         }
+        .date_text {
+            margin-top: 30px;
+            line-height: 110px;
+            font-size: 100px;
+            position: relative;
+            top: 30px;
+            font-weight: 700;
+            opacity: .7;
+            z-index: -1;
+            -webkit-mask-image: linear-gradient(#ffffffab,transparent);
+            mask-image: linear-gradient(#ffffffab 20%,transparent);
+            text-transform: var(--vp-title-uppercase);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
     </style>
 </head>
 <body>
@@ -471,9 +488,9 @@
     <header class="page-header">
         <h1>{{title}}</h1>
     </header>
-    <main class="gallery-grid">
+    <div style="width: 100%;">
         {{cards}}
-    </main>
+    </div>
     <footer class="page-footer-hint">
         <span>未特殊说明则默认按CC-NA，转载请注明出处，不可用于商业用途</span>
     </footer>

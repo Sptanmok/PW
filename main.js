@@ -17,6 +17,7 @@ async function processImage() {
     const nregex = /\.(jpg|jpeg|jpe|jif|jfif|pjpeg|pjp|png|gif|bmp|dib|rle|tif|tiff|webp|avif|heic|heif|jp2|j2k|exr)$/i;
     allfilename = allfilename.filter(item => nregex.test(item));
     let page_flashcards ="";
+    let cards=[];
     for (let i = 0; i < allfilename.length; i++) {
         let mobanTemplate=mobanTemplateN
         const element = allfilename[i];
@@ -38,20 +39,33 @@ async function processImage() {
             console.error(`Error processing image ${filePath}:`, error);
             continue;
         }
+        const metadata = await exifr.parse(filePath, true);
+        let date = metadata.DateTimeOriginal.toDateString();
         const md_data=parsing_markdown(filePath);
         if(md_data.metadata&&Object.keys(md_data.metadata)!==0){
             if(md_data.metadata.title){
                 mobanTemplate=mobanTemplate.replace('<h1 style="display: none;">{{title}}</h1>',`<h1>${md_data.metadata.title}</h1>`)
+                mobanTemplate=mobanTemplate.replace('{{title}}',md_data.metadata.title)
             }
             if(md_data.metadata.note){
                 mobanTemplate=mobanTemplate.replace('<p style="display: none" class="note">{{note}}</p>',`<p class="note">————${md_data.metadata.note}</p>`)
+            }
+            if(md_data.metadata.date){
+                date=(new Date(md_data.metadata.date)).toISOString().split('T')[0]
             }
         }
         if(md_data.html){
             mobanTemplate=mobanTemplate.replace('<p style="display: none">{{md}}</p>',`<p>${md_data.html}</p>`)
         }
-        const metadata = await exifr.parse(filePath, true);
-        page_flashcards+=making_a_flashcard(metadata,outputFilePath,md_data)
+        
+        //const date=`${metadata.DateTimeOriginal.getFullYear()}-${metadata.DateTimeOriginal.getMonth()+1}-${metadata.DateTimeOriginal.getDate()}`
+        
+        const card_date_index=cards.findIndex(item => item.date == date);
+        if(card_date_index===-1){
+            cards.push({date,html:making_a_flashcard(metadata,outputFilePath,md_data)})
+        }else{
+            cards[card_date_index].html+=making_a_flashcard(metadata,outputFilePath,md_data)
+        }
         let metadataHTMLString = '';
         for(let i=0;i<config.metadata.length;i++){
             let value = metadata[config.metadata[i]];
@@ -72,11 +86,17 @@ async function processImage() {
         }
         
         const htmlContent = mobanTemplate
+            .replace('{{title}}',outputFilePath.replace('dist/pictures/', ''))
             .replace('{{image}}', outputFilePath.replace('dist/', ''))
             .replace('{{metadata}}', metadataHTMLString);
         fs.writeFileSync(`./dist/${element.split('.').slice(0, -1).join('.')}.html`, htmlContent);
     }
-    indexmobanTemplate=indexmobanTemplate.replace("{{cards}}",page_flashcards).replace("{{title}}",config.title)
+    cards.sort((a, b) => new Date(b.date) - new Date(a.date));
+    let all_cards="";
+    for(let i=0;i<cards.length;i++){
+        all_cards+=`<div><h1 class="date_text">${cards[i].date.replace(/\-/g," ")}</h1><main class="gallery-grid">${cards[i].html}</main></div>`
+    }
+    indexmobanTemplate=indexmobanTemplate.replace("{{cards}}",all_cards).replace(/{{title}}/g,config.title)
     fs.writeFileSync(`./dist/index.html`, indexmobanTemplate)
 }
 function making_a_flashcard(metadata,outputFilePath,md_data){
