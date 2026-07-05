@@ -13,9 +13,9 @@ async function processImage() {
     let mobanTemplateN = fs.readFileSync('./src/amoban.html', 'utf8');
     let indexmobanTemplate = fs.readFileSync('./src/indexmoban.html', 'utf8');
     mobanTemplateN = mobanTemplateN.replace("{{Metadata_lang}}", config.language=="zh-CN"?zh_CN.Metadata:en_US.Metadata)
-    let allfilename = fs.readdirSync("./src/pictures");
     const nregex = /\.(jpg|jpeg|jpe|jif|jfif|pjpeg|pjp|png|gif|bmp|dib|rle|tif|tiff|webp|avif|heic|heif|jp2|j2k|exr)$/i;
-    allfilename = allfilename.filter(item => nregex.test(item));
+    const allfilename = fs.readdirSync("./src/pictures").filter(item => nregex.test(item));
+    const allpostfilename = fs.readdirSync("./src/posts").filter(item => item.endsWith('.md'));
     let page_flashcards ="";
     let cards=[];
     for (let i = 0; i < allfilename.length; i++) {
